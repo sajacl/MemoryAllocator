@@ -37,4 +37,39 @@ struct MemoryAllocatorTests {
             }
         }
     }
+
+    @Test
+    func playingWithUnsafeWorld() {
+        var age = 10
+
+        var ptr: UnsafeRawPointer? = UnsafeRawPointer(&age)
+
+        ptr!.withMemoryRebound(to: Int.self, capacity: 1) { ptr in
+            print(ptr.pointee)
+        }
+
+        ptr = nil
+
+        withUnsafeMutablePointer(to: &age) { ptr in
+            print(ptr)
+            print(ptr.pointee)
+
+            ptr.pointee = 11
+
+            print(ptr)
+            print(ptr.pointee)
+        }
+
+//        var ptr: UnsafeMutablePointer<Int>? = UnsafeMutablePointer(&age)
+//
+//        print(ptr!)
+//        print(ptr!.pointee)
+//
+//        ptr!.pointee = 11
+//
+//        print(ptr!.pointee)
+//
+//        ptr!.deallocate()
+//        ptr = nil
+    }
 }
